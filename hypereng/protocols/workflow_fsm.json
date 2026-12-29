@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "architecture": "SkillCFI + Rel(AI)Build Deterministic Control Plane",
+  "states": [
+    {
+      "id": "PHASE_0_SCOUT_MCP",
+      "required_actions": ["discover_mcp_tools", "auto_mcp_prefetch", "workspace_scout"],
+      "exit_gate": "all_mcp_servers_queried_and_sources_indexed"
+    },
+    {
+      "id": "PHASE_1_EVIDENCE_ACQUISITION",
+      "required_actions": ["read_expected_sources", "inspect_drawings_ptc", "extract_templates"],
+      "exit_gate": "evidence_coverage_100_percent"
+    },
+    {
+      "id": "PHASE_2_SOLVE_AND_OPTIMIZE",
+      "required_actions": ["run_python_calc", "slack_and_feasibility_assert", "write_deliverables"],
+      "exit_gate": "all_hard_constraints_g_ge_0"
+    },
+    {
+      "id": "PHASE_3_VERIHARNESS_AUDIT",
+      "required_actions": ["verify_deliverables_zero_fail", "omission_absence_audit", "compliance_manifest_valid"],
+      "exit_gate": "zero_fail_and_manifest_verified"
+    }
+  ],
+  "hard_blocks": {
+    "block_delivery_on_unvisited_sources": true,
+    "block_delivery_on_verify_fail": true,
+    "block_delivery_on_infeasible_table": true,
+    "block_delivery_on_missing_manifest": true
+  }
+}

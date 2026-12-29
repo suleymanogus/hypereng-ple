@@ -41,6 +41,17 @@ class CostTelemetry:
         self.output_tokens += max(0, out)
         self.cache_read_tokens += max(0, cached)
 
+    def record(self, resp: Any) -> None:
+        """Record token usage from an OpenAI-compatible response object."""
+        usage = getattr(resp, "usage", None)
+        if usage is None:
+            return
+        inp = getattr(usage, "prompt_tokens", 0) or 0
+        out = getattr(usage, "completion_tokens", 0) or 0
+        details = getattr(usage, "prompt_tokens_details", None)
+        cached = getattr(details, "cached_tokens", 0) or 0 if details else 0
+        self.add_usage(inp, out, cached)
+
     def estimated_cost_usd(self) -> float:
         key = self.model_name.replace("google-cloud/", "")
         in_p, out_p, cache_p = MODEL_PRICING.get(key, (2.00, 10.00, 0.20))

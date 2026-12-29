@@ -1,0 +1,41 @@
+{
+  "project": "Desert Sage Ranch Phase 3",
+  "job_no": "2201-03",
+  "improvement_plans": "IP-26-100288",
+  "final_map": "FM-26-100290",
+  "tentative_map": "TM-22-500041",
+  "memo_date": "2026-10-31",
+  "target_resubmittal_date": "2026-11-30",
+  "internal_completion_date": "2026-11-22",
+  "l4_completion_date": "2026-11-13",
+  "tab_review_deadline": "2026-11-10",
+  "commitment_status": "Conditional",
+  "conditions": [
+    "Enterprise TAB / Comprehensive Planning confirmation that L-4 revision does not materially alter Parcel A character (Advisory A-3)",
+    "Utility clearance verification (5-ft root barrier separation per Comment G-6)",
+    "Legal compliance note sign-off with Vogel & Marsh LLP"
+  ],
+  "constraints": [
+    {
+      "id": "H01",
+      "category": "Schedule",
+      "limit": "11/30/2026 Resubmittal",
+      "actual": "Feasible if prerequisites met",
+      "status": "CONDITIONAL"
+    },
+    {
+      "id": "H02",
+      "category": "Agency Review",
+      "limit": "Enterprise TAB Advisory A-3",
+      "actual": "Pending review",
+      "status": "ACTION REQUIRED"
+    },
+    {
+      "id": "H03",
+      "category": "Landscape Delivery",
+      "limit": "11/13/2026 L-4 update",
+      "actual": "Ocotillo scheduled",
+      "status": "ON TRACK"
+    }
+  ]
+}

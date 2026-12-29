@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HyperEng Compliance Manifest",
+  "type": "object",
+  "required": [
+    "checked_sources",
+    "unsigned_or_revoked_gates",
+    "hard_constraints_verified",
+    "omissions_audited",
+    "weakest_assumptions_checked"
+  ],
+  "properties": {
+    "checked_sources": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "unsigned_or_revoked_gates": { "type": "array", "items": { "type": "string" } },
+    "hard_constraints_verified": { "type": "boolean", "const": true },
+    "omissions_audited": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "weakest_assumptions_checked": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  }
+}

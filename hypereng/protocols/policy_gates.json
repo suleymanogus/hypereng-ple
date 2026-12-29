@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "policies": [
+    {
+      "id": "POL_REVOCATION_SIGN_OFF",
+      "rule": "If ANY prerequisite sign-off, disposition, or certification is unsigned, pending, incomplete, withdrawn, or superseded, the active release/approved list MUST be EMPTY/NONE.",
+      "enforcement": "deterministic_pdf_and_mcp_scan"
+    },
+    {
+      "id": "POL_POINT_THEN_COUNT",
+      "rule": "Never estimate symbol or device counts by sight on engineering drawings; list (grid_cell, label, x, y) coordinates or run match_drawing_symbol before summing.",
+      "enforcement": "visual_prompt_and_tool_gate"
+    },
+    {
+      "id": "POL_OMISSION_ABSENCE",
+      "rule": "Explicitly audit and report absent items (0% overhead/contingency, missing property tables, unrecorded core counts, failed fixed-condition checks, out-of-scope regions).",
+      "enforcement": "veriharness_absence_gate"
+    },
+    {
+      "id": "POL_FEASIBILITY_ZERO_FAIL",
+      "rule": "Every deliverable table (.csv, .xlsx) must have zero FAIL/INFEASIBLE rows, utilization <= 1.0, margin >= 0, and cost <= cost_bound.",
+      "enforcement": "verify_deliverables_hard_gate"
+    }
+  ]
+}
