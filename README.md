@@ -1,11 +1,11 @@
 # HyperEng-PLE — Discipline-Routed, Pareto-Cached Physical-Engineering Agent Harness
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Model](https://img.shields.io/badge/Model-google--cloud%2Fgemini--3.8--flash-4285F4?logo=google)](submission.yaml)
+[![Model](https://img.shields.io/badge/Model-google--cloud%2Fgemini--4--neon-4285F4?logo=google)](submission.yaml)
 [![PLE Kit](https://img.shields.io/badge/ple--kit-ready_to_submit-10B981)](submission.yaml)
 [![Artifacts](https://img.shields.io/badge/Dev_Artifacts-29%2F29_Usable-06B6D4)](artifacts/)
 
-**HyperEng-PLE (V5)** is an open-source (`Apache-2.0`) autonomous physical-engineering agent harness built for **Google – Agent Harness on Physical-Engineering's Last Exam (PLE)**. It pairs `google-cloud/gemini-3.8-flash` (`REASONING_EFFORT=high`, `MAX_OUTPUT_TOKENS=32000`) with a deterministic 4-discipline router, prompt-cache-aligned Pareto execution, protocol-enforced finite-state gates, and domain-specific verification tools across structural, geotechnical, electrical, and mechanical engineering workflows.
+**HyperEng-PLE (V5)** is an open-source (`Apache-2.0`) autonomous physical-engineering agent harness built for **Google – Agent Harness on Physical-Engineering's Last Exam (PLE)**. It pairs `google-cloud/gemini-4-neon` (`REASONING_EFFORT=high`, `MAX_OUTPUT_TOKENS=32000`) with a deterministic 4-discipline router, prompt-cache-aligned Pareto execution, protocol-enforced finite-state gates, and domain-specific verification tools across structural, geotechnical, electrical, and mechanical engineering workflows.
 
 ---
 
@@ -45,7 +45,7 @@ flowchart TD
 
 ```yaml
 name: hypereng-ple
-model_api: google-cloud/gemini-3.8-flash
+model_api: google-cloud/gemini-4-neon
 env:
   MAX_OUTPUT_TOKENS: "32000"
   REASONING_EFFORT: "high"
@@ -101,7 +101,7 @@ kit artifacts .
 ```
 
 Verified `kit check` status on the submitted configuration:
-- `submission.yaml`: `hypereng-ple` (`google-cloud/gemini-3.8-flash`, egress `none`) — **PASS**
+- `submission.yaml`: `hypereng-ple` (`google-cloud/gemini-4-neon`, egress `none`; same `MODEL_*` / `OPENAI_*` contract verified via `kit check`) — **PASS**
 - `files`: `21` files — **PASS**
 - `build`: bundle `214 MiB` — **PASS**
 - `model`, `listen`, `smoke`, `mcp` — **PASS**
